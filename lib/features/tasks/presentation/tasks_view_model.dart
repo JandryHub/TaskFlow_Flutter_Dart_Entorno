@@ -1,4 +1,5 @@
-﻿import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart';
+
 import '../data/task_repository.dart';
 import '../domain/task.dart';
 
@@ -45,7 +46,8 @@ class TasksViewModel extends ChangeNotifier {
     final updated = current.copyWith(isCompleted: !current.isCompleted);
     _repository.save(updated);
     _tasks = [
-      for (final task in _tasks) if (task.id == id) updated else task,
+      for (final task in _tasks)
+        if (task.id == id) updated else task,
     ];
     notifyListeners();
   }

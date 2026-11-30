@@ -81,3 +81,7 @@ Para comprobar cada estado:
 - **Error y reintento:** desactiva la conexión del emulador, actualiza la lista y pulsa **Reintentar** después de restablecer la conexión.
 
 Una actualización vuelve a consultar el servidor, por lo que las marcas locales de completado pueden desaparecer.
+
+## Sesión 9: formulario y validación
+
+La lista permite abrir **Nueva tarea**. El formulario valida un título de al menos tres caracteres, una descripción y una prioridad; la fecha límite es opcional y se puede quitar antes de guardar. **Guardar** devuelve un borrador a la lista y muestra su título como confirmación local; todavía no crea una tarea en la API. **Cancelar** regresa sin mostrar confirmación. La ruta de detalle y las tareas existentes se mantienen sin cambios.

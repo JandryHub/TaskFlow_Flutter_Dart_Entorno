@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import 'tasks_view_model.dart';
 
 class TaskDetailScreen extends StatelessWidget {
@@ -26,9 +27,7 @@ class TaskDetailScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text('Prioridad: ${task.priority}'),
                 Text(
-                  task.isCompleted
-                      ? 'Estado: completada'
-                      : 'Estado: pendiente',
+                  task.isCompleted ? 'Estado: completada' : 'Estado: pendiente',
                 ),
                 Text('Usuario: ${task.userId}'),
                 const SizedBox(height: 24),

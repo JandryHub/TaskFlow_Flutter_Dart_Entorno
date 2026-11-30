@@ -1,4 +1,4 @@
-﻿class Task {
+class Task {
   const Task({
     required this.id,
     required this.title,

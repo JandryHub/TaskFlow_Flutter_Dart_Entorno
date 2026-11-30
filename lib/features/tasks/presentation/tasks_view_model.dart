@@ -40,15 +40,35 @@ class TasksViewModel extends ChangeNotifier {
     return null;
   }
 
-  void toggleCompleted(int id) {
+  Future<void> createTask(
+    String title,
+    String description,
+    String priority,
+  ) async {
+    final created = await _repository.createTask(title, description, priority);
+    _tasks = [..._tasks, created];
+    notifyListeners();
+  }
+
+  Future<void> updateTask(Task task) async {
+    await _repository.updateTask(task);
+    _tasks = [
+      for (final item in _tasks)
+        if (item.id == task.id) task else item,
+    ];
+    notifyListeners();
+  }
+
+  Future<void> deleteTask(int id) async {
+    await _repository.deleteTask(id);
+    _tasks = _tasks.where((task) => task.id != id).toList();
+    notifyListeners();
+  }
+
+  Future<void> toggleCompleted(int id) async {
     final current = findTask(id);
     if (current == null) return;
     final updated = current.copyWith(isCompleted: !current.isCompleted);
-    _repository.save(updated);
-    _tasks = [
-      for (final task in _tasks)
-        if (task.id == id) updated else task,
-    ];
-    notifyListeners();
+    await updateTask(updated);
   }
 }

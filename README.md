@@ -85,3 +85,14 @@ Una actualización vuelve a consultar el servidor, por lo que las marcas locales
 ## Sesión 9: formulario y validación
 
 La lista permite abrir **Nueva tarea**. El formulario valida un título de al menos tres caracteres, una descripción y una prioridad; la fecha límite es opcional y se puede quitar antes de guardar. **Guardar** devuelve un borrador a la lista y muestra su título como confirmación local; todavía no crea una tarea en la API. **Cancelar** regresa sin mostrar confirmación. La ruta de detalle y las tareas existentes se mantienen sin cambios.
+
+## Sesión 10: operaciones CRUD
+
+TaskFlow puede crear, editar y eliminar tareas:
+
+- **Crear:** el formulario devuelve un borrador y la lista confirma la creación solo después de recibir respuesta de la API.
+- **Editar:** el detalle permite cambiar el título y el estado de completado.
+- **Eliminar:** el detalle solicita confirmación antes de enviar la petición `DELETE`.
+- **Mensajes:** los mensajes de éxito aparecen después de completar `POST`, `PATCH` o `DELETE`; los fallos muestran errores.
+
+JSONPlaceholder simula las escrituras. Las respuestas permiten practicar las operaciones, pero las tareas creadas, editadas o eliminadas pueden reaparecer o regresar a sus valores originales al reiniciar o consultar nuevamente el servidor.

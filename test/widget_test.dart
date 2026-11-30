@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:taskflow/app/taskflow_app.dart';
@@ -70,7 +70,7 @@ void main() {
     await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Formulario válido: Comprar libros'), findsOneWidget);
+    expect(find.text('Tarea creada'), findsOneWidget);
     expect(find.text('Mis tareas'), findsOneWidget);
   });
 

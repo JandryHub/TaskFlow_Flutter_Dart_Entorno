@@ -96,3 +96,17 @@ TaskFlow puede crear, editar y eliminar tareas:
 - **Mensajes:** los mensajes de éxito aparecen después de completar `POST`, `PATCH` o `DELETE`; los fallos muestran errores.
 
 JSONPlaceholder simula las escrituras. Las respuestas permiten practicar las operaciones, pero las tareas creadas, editadas o eliminadas pueden reaparecer o regresar a sus valores originales al reiniciar o consultar nuevamente el servidor.
+
+## Sesión 11: errores y resiliencia
+
+Las operaciones distinguen errores de conexión, tiempo de espera, respuestas HTTP y datos inesperados. La interfaz muestra mensajes comprensibles y conserva los detalles técnicos en la consola; crear, editar y eliminar se deshabilitan mientras hay una escritura en curso. No se reintentan automáticamente las escrituras para evitar duplicados.
+
+Para comprobarlo manualmente:
+
+1. Abre la lista con conexión y carga las tareas.
+2. Desactiva la conexión del emulador y crea una tarea; debe aparecer un mensaje de conexión y la lista no debe agregarla.
+3. Vuelve a activar la conexión, abre el detalle y prueba editar o eliminar; los cambios solo se reflejan después de una respuesta correcta.
+4. Para probar un error HTTP, cambia temporalmente en `TaskApiService` una ruta de escritura a una ruta inexistente, carga la app y guarda el mensaje con el estado HTTP. Restaura la ruta original al terminar.
+5. Ejecuta `flutter analyze` y `flutter test` para verificar el proyecto.
+
+Consulta la carpeta **Sesion 11** junto al proyecto para las instrucciones y la lista de capturas sugeridas.

@@ -110,3 +110,11 @@ Para comprobarlo manualmente:
 5. Ejecuta `flutter analyze` y `flutter test` para verificar el proyecto.
 
 Consulta la carpeta **Sesion 11** junto al proyecto para las instrucciones y la lista de capturas sugeridas.
+
+## Sesión 12: pruebas unitarias y de widgets
+
+Las pruebas cubren la conversión JSON del modelo, los estados vacío y error del ViewModel, la validación del formulario y la lista vacía. Usan un fake en memoria para que `flutter test` no dependa de internet ni de JSONPlaceholder.
+
+Desde la carpeta del proyecto, ejecuta `dart format lib test`, `flutter analyze` y `flutter test`. La evidencia de esta sesión es la salida de `flutter test` sin fallos.
+
+Consulta la carpeta **Sesion 12** junto al proyecto para las instrucciones de comprobación.

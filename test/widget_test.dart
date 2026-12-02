@@ -2,15 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:taskflow/app/taskflow_app.dart';
-import 'package:taskflow/features/tasks/data/local_task_repository.dart';
-import 'package:taskflow/features/tasks/data/task_repository.dart';
+import 'package:taskflow/features/tasks/domain/task.dart';
 import 'package:taskflow/features/tasks/presentation/tasks_view_model.dart';
+
+import 'fake_task_repository.dart';
 
 void main() {
   Future<void> openTaskFlow(WidgetTester tester) async {
     appRouter.go('/');
-    final TaskRepository repository = LocalTaskRepository();
-    final viewModel = TasksViewModel(repository);
+    final viewModel = TasksViewModel(
+      FakeTaskRepository([
+        const Task(
+          id: 1,
+          title: 'Revisar apuntes de Flutter',
+          description: 'Repasar widgets y navegación.',
+          priority: 'Alta',
+          isCompleted: false,
+          userId: 1,
+        ),
+        const Task(
+          id: 2,
+          title: 'Subir evidencia al repositorio',
+          description: 'Registrar el avance.',
+          priority: 'Media',
+          isCompleted: false,
+          userId: 1,
+        ),
+      ]),
+    );
     await viewModel.loadTasks();
 
     await tester.pumpWidget(

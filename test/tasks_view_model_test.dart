@@ -29,6 +29,29 @@ void main() {
     expect(model.isLoading, isFalse);
   });
 
+  test(
+    'filters tasks by title and pending state without changing the list',
+    () async {
+      final model = TasksViewModel(FakeTaskRepository([_task, _completedTask]));
+      await model.loadTasks();
+
+      model.setQuery(' tArEa ');
+      expect(model.visibleTasks, hasLength(2));
+
+      model.setOnlyPending(true);
+      expect(model.visibleTasks, [_task]);
+      expect(model.tasks, hasLength(2));
+
+      model.setQuery('sin coincidencias');
+      expect(model.visibleTasks, isEmpty);
+
+      model.clearFilters();
+      expect(model.query, isEmpty);
+      expect(model.onlyPending, isFalse);
+      expect(model.visibleTasks, [_task, _completedTask]);
+    },
+  );
+
   test('blocks duplicate writes and releases the saving state', () async {
     final repository = FakeTaskRepository([])
       ..createCompleter = Completer<Task>();
@@ -65,9 +88,18 @@ void main() {
 
 const _task = Task(
   id: 1,
-  title: 'Tarea',
+  title: 'Tarea pendiente',
   description: '',
   priority: 'Media',
   isCompleted: false,
+  userId: 2,
+);
+
+const _completedTask = Task(
+  id: 2,
+  title: 'Tarea completada',
+  description: '',
+  priority: 'Media',
+  isCompleted: true,
   userId: 2,
 );

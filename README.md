@@ -124,3 +124,9 @@ Consulta la carpeta **Sesion 12** junto al proyecto para las instrucciones de co
 La pantalla **Configuración** permite guardar el nombre en el dispositivo mediante `SharedPreferencesAsync`. Si todavía no hay un nombre guardado, se muestra **Estudiante**. Es una preferencia local y no inicia sesión ni autentica al usuario; TaskFlow no guarda tokens.
 
 Para comprobar la persistencia, guarda un nombre, cierra completamente la aplicación y vuelve a abrirla. El nombre debe seguir cargado en **Configuración**. Hot reload no reemplaza el cierre y reinicio para esta comprobación.
+
+## Sesión 14: búsqueda y filtros
+
+La lista permite buscar tareas por título sin distinguir mayúsculas, mostrar solo las pendientes y limpiar ambos filtros. Los resultados se calculan desde las tareas ya cargadas: filtrar no elimina ni modifica datos del Repository. Si los filtros no coinciden con ninguna tarea, aparece **No hay resultados para estos filtros.**; **Limpiar filtros** recupera la lista completa.
+
+Los botones de icono de la barra de la lista tienen tooltips para accesibilidad. La carpeta **Sesion 14** junto al proyecto incluye los pasos de comprobación y capturas sugeridas.

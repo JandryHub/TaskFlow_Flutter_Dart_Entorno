@@ -5,6 +5,7 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:taskflow/app/taskflow_app.dart';
 import 'package:taskflow/features/tasks/domain/task.dart';
+import 'package:taskflow/features/tasks/presentation/task_list_screen.dart';
 import 'package:taskflow/features/tasks/presentation/tasks_view_model.dart';
 
 import 'fake_task_repository.dart';
@@ -27,7 +28,7 @@ void main() {
           title: 'Subir evidencia al repositorio',
           description: 'Registrar el avance.',
           priority: 'Media',
-          isCompleted: false,
+          isCompleted: true,
           userId: 1,
         ),
       ]),
@@ -48,6 +49,8 @@ void main() {
     expect(find.text('Mis tareas'), findsOneWidget);
     expect(find.text('Revisar apuntes de Flutter'), findsOneWidget);
     expect(find.text('Subir evidencia al repositorio'), findsOneWidget);
+    expect(find.byTooltip('Actualizar tareas'), findsOneWidget);
+    expect(find.byTooltip('Configuración'), findsOneWidget);
   });
 
   testWidgets('valida los campos requeridos del formulario', (
@@ -145,6 +148,65 @@ void main() {
 
     expect(find.text('Detalle de tarea'), findsOneWidget);
     expect(find.text('Revisar apuntes de Flutter'), findsOneWidget);
+  });
+
+  testWidgets('filters tasks and clears search and pending state', (
+    WidgetTester tester,
+  ) async {
+    await openTaskFlow(tester);
+
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(find.text('Revisar apuntes de Flutter'), findsOneWidget);
+    expect(find.text('Subir evidencia al repositorio'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'no existe');
+    await tester.pumpAndSettle();
+    expect(find.text('No hay resultados para estos filtros.'), findsOneWidget);
+
+    await tester.tap(find.text('Limpiar filtros'));
+    await tester.pumpAndSettle();
+    expect(find.text('Revisar apuntes de Flutter'), findsOneWidget);
+    expect(find.text('Subir evidencia al repositorio'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      isEmpty,
+    );
+  });
+
+  testWidgets('list controls remain visible with larger text', (
+    WidgetTester tester,
+  ) async {
+    final model = TasksViewModel(
+      FakeTaskRepository([
+        const Task(
+          id: 1,
+          title: 'Revisar apuntes de Flutter',
+          description: 'Repasar widgets y navegación.',
+          priority: 'Alta',
+          isCompleted: false,
+          userId: 1,
+        ),
+      ]),
+    );
+    await model.loadTasks();
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<TasksViewModel>.value(
+        value: model,
+        child: MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(1.8)),
+            child: const TaskListScreen(),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Buscar por título'), findsOneWidget);
+    expect(find.text('Solo pendientes'), findsOneWidget);
+    expect(find.text('Limpiar filtros'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('abre configuración y guarda el nombre local', (

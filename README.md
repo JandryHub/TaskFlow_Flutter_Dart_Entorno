@@ -118,3 +118,9 @@ Las pruebas cubren la conversión JSON del modelo, los estados vacío y error de
 Desde la carpeta del proyecto, ejecuta `dart format lib test`, `flutter analyze` y `flutter test`. La evidencia de esta sesión es la salida de `flutter test` sin fallos.
 
 Consulta la carpeta **Sesion 12** junto al proyecto para las instrucciones de comprobación.
+
+## Sesión 13: preferencia local
+
+La pantalla **Configuración** permite guardar el nombre en el dispositivo mediante `SharedPreferencesAsync`. Si todavía no hay un nombre guardado, se muestra **Estudiante**. Es una preferencia local y no inicia sesión ni autentica al usuario; TaskFlow no guarda tokens.
+
+Para comprobar la persistencia, guarda un nombre, cierra completamente la aplicación y vuelve a abrirla. El nombre debe seguir cargado en **Configuración**. Hot reload no reemplaza el cierre y reinicio para esta comprobación.

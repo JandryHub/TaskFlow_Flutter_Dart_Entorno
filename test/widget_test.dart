@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:taskflow/app/taskflow_app.dart';
 import 'package:taskflow/features/tasks/domain/task.dart';
 import 'package:taskflow/features/tasks/presentation/tasks_view_model.dart';
@@ -143,5 +145,32 @@ void main() {
 
     expect(find.text('Detalle de tarea'), findsOneWidget);
     expect(find.text('Revisar apuntes de Flutter'), findsOneWidget);
+  });
+
+  testWidgets('abre configuración y guarda el nombre local', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    addTearDown(() {
+      SharedPreferencesAsyncPlatform.instance = null;
+      appRouter.go('/');
+    });
+
+    await openTaskFlow(tester);
+    await tester.tap(find.byTooltip('Configuración'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Configuración'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      'Estudiante',
+    );
+
+    await tester.enterText(find.byType(TextField), 'Lucía');
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nombre guardado'), findsOneWidget);
   });
 }

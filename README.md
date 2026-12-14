@@ -1,24 +1,89 @@
-﻿# TaskFlow
+# TaskFlow
 
-Aplicación Flutter para organizar tareas académicas.
+Aplicación Flutter para que estudiantes organicen tareas académicas, consulten su estado y filtren los pendientes. La lista se obtiene de una API de práctica; los cambios remotos no son permanentes.
 
-## Ejecutar el proyecto
+## Requisitos
+
+- Flutter SDK compatible con la restricción Dart `^3.13.7` del proyecto.
+- Android SDK y un emulador Android o teléfono para ejecutar en Android.
+- Conexión a internet para cargar y enviar solicitudes a JSONPlaceholder.
+
+También se puede ejecutar en Chrome con Flutter Web.
+
+## Instalación y ejecución
+
+Desde la raíz de `TaskFlow`:
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-Para ejecutar la aplicación web en Chrome:
+Para Chrome:
 
 ```sh
 flutter run -d chrome
 ```
 
-## Alcance de TaskFlow
+## Arquitectura
 
-Problema: necesito organizar actividades académicas y saber cuáles faltan.
-Usuario objetivo: estudiante que planifica entregas semanales.
+El flujo de tareas es **Vista → ViewModel → Repository → TaskApiService → API**.
+
+- `lib/main.dart`: crea el repositorio remoto, el ViewModel y la aplicación.
+- `lib/app/taskflow_app.dart`: tema, router y rutas `/`, `/new`, `/task/:id` y `/settings`.
+- `lib/features/tasks/domain/task.dart`: modelo `Task` y conversión JSON.
+- `lib/features/tasks/data/task_api_service.dart`: solicitudes HTTP a la API.
+- `lib/features/tasks/data/remote_task_repository.dart`: adapta las respuestas y errores de la API al contrato del repositorio.
+- `lib/features/tasks/data/task_repository.dart`: contrato de operaciones de tareas.
+- `lib/features/tasks/presentation/tasks_view_model.dart`: estado de la lista, operaciones y filtros en memoria.
+- `lib/features/tasks/presentation/task_list_screen.dart` y `task_search_controls.dart`: lista, búsqueda y filtros.
+- `lib/features/tasks/presentation/task_detail_screen.dart`: detalle y acciones para editar, completar y eliminar.
+- `lib/features/tasks/presentation/task_form_screen.dart`: formulario para crear tareas.
+- `lib/core/user_preferences.dart` y `settings_screen.dart`: preferencia local del nombre; no implementan autenticación.
+- `test/`: pruebas del modelo, ViewModel, widgets y preferencias con repositorio de prueba.
+
+`LocalTaskRepository` es una implementación local de ejemplo; la aplicación inicia con `RemoteTaskRepository`.
+
+## API y limitaciones
+
+- Base URL: `https://jsonplaceholder.typicode.com`.
+- Lista: `GET /todos?userId=2`; la respuesta aporta `id`, `title`, `completed` y `userId`.
+- El modelo completa los campos ausentes `description` y `priority` con valores indicativos de que la API no los proporciona.
+- El detalle se obtiene de la tarea ya cargada en la lista; no realiza una consulta individual.
+- Escrituras: `POST /todos`, `PATCH /todos/:id` y `DELETE /todos/:id`. La creación envía título, estado inicial y `userId`; descripción y prioridad se mantienen en el modelo local.
+- JSONPlaceholder simula las escrituras y no conserva los cambios como una base de datos real. Después de volver a cargar la lista o reiniciar la app, pueden reaparecer los datos originales.
+- La búsqueda y el filtro de pendientes solo derivan una vista de las tareas cargadas; no eliminan datos del repositorio.
+- El nombre de Configuración se guarda localmente con SharedPreferences. No es una sesión autenticada y no se almacenan tokens.
+
+## Verificación y pruebas
+
+Desde la raíz del proyecto:
+
+```sh
+dart format lib test
+flutter analyze
+flutter test
+```
+
+Las pruebas usan datos controlados y no necesitan consultar JSONPlaceholder.
+
+## Capturas de referencia
+
+Para documentar la app, captura la lista, el detalle, el formulario y un estado de manejo de errores. Para la sesión 14, captura la lista con filtros activos y la lista recuperada después de **Limpiar filtros**. Las capturas son evidencia de la interfaz; no reemplazan `flutter analyze` ni `flutter test`.
+
+## Lista de verificación de entrega (Sesión 15)
+
+Las comprobaciones automáticas se ejecutan con los comandos anteriores. Completa estas verificaciones manuales en un dispositivo o navegador antes de marcar la entrega como lista:
+
+- [ ] La app inicia y carga tareas desde la API.
+- [ ] La lista y el detalle muestran la tarea seleccionada.
+- [ ] Crear, editar y eliminar muestran el resultado correspondiente; ante error, se muestra un mensaje.
+- [ ] Reintentar recupera la lista después de una carga fallida.
+- [ ] Búsqueda, filtro, limpieza y preferencia local funcionan.
+- [ ] Otra persona puede seguir estas instrucciones para instalar y ejecutar el proyecto.
+- [x] `dart format lib test` termina sin cambios.
+- [x] `flutter analyze` termina sin problemas.
+- [x] `flutter test` completa las 19 pruebas.
 
 ### Historias de usuario y criterios de aceptación
 
@@ -39,35 +104,16 @@ Task: id (entero único), title (texto), description (texto),
 priority (Alta, Media o Baja), isCompleted (verdadero/falso),
 userId (entero que identifica al usuario de prueba).
 
-### Pantallas previstas
+### Pantallas
 
-Lista: tarjetas de tareas y acción para crear.
-Detalle: información completa y futuras acciones de editar o eliminar.
-Formulario: campos de título, descripción y prioridad.
+Lista: tarjetas de tareas, búsqueda, filtro de pendientes y acción para crear.
+Detalle: información completa y acciones para completar, editar el título o eliminar.
+Formulario: título, descripción, prioridad y fecha límite opcional.
 
 ### Requisitos no funcionales
 
 La navegación debe tener textos comprensibles.
 Un id inexistente debe mostrar un mensaje en vez de cerrar la app.
-
-### Contrato de API que necesitaremos
-
-GET /tasks listar tareas
-GET /tasks/:id consultar detalle
-POST /tasks crear tarea
-PATCH /tasks/:id actualizar tarea
-DELETE /tasks/:id eliminar tarea
-
-La API concreta se elegirá después. Estas rutas son requisitos, no
-direcciones de un servidor ya conectado.
-
-## API de tareas
-
-- URL: `https://jsonplaceholder.typicode.com/todos`
-- Filtro: `userId=2`
-- Campos recibidos: `id`, `title`, `completed`, `userId`
-- Valores completados por TaskFlow: `description` usa `Sin descripción (API)` y `priority` usa `Sin prioridad (API)`
-- Marcar una tarea como completada solo modifica la copia en memoria. Reiniciar la aplicación vuelve a mostrar los datos remotos originales.
 
 ## Sesión 8: estados asíncronos
 

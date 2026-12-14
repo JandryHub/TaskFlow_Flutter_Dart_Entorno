@@ -67,6 +67,10 @@ flutter test
 
 Las pruebas usan datos controlados y no necesitan consultar JSONPlaceholder.
 
+## Entrega final (Sesión 16)
+
+La presentación escrita y la lista de pendientes de la entrega están en [`docs/entrega-final.md`](docs/entrega-final.md). Para generar el APK de Android release, ejecuta `flutter build apk --release`; el resultado esperado está en `build/app/outputs/flutter-apk/app-release.apk`. Antes de entregar, instala y prueba ese APK en un dispositivo Android y completa las capturas indicadas en la presentación.
+
 ## Capturas de referencia
 
 Para documentar la app, captura la lista, el detalle, el formulario y un estado de manejo de errores. Para la sesión 14, captura la lista con filtros activos y la lista recuperada después de **Limpiar filtros**. Las capturas son evidencia de la interfaz; no reemplazan `flutter analyze` ni `flutter test`.
